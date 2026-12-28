@@ -1,0 +1,55 @@
+# Local:      docker compose up -d --build          → inbox http://localhost:3000, bot http://localhost:4000
+# Production: docker compose --profile prod up -d --build   (adds Caddy with automatic HTTPS)
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: wabot
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+    # Using Supabase instead? Remove this service and set DATABASE_URL in .env.
+
+  bot:
+    build: { context: ., dockerfile: bot/Dockerfile }
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgres://postgres:postgres@db:5432/wabot}
+    ports: ["4000:4000"]
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped
+
+  inbox:
+    build:
+      context: ./inbox
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+    ports: ["3000:3000"]
+    depends_on: [bot]
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    profiles: [prod]
+    ports: ["80:80", "443:443"]
+    environment:
+      API_DOMAIN: ${API_DOMAIN:-api.example.com}
+      INBOX_DOMAIN: ${INBOX_DOMAIN:-inbox.example.com}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [bot, inbox]
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  caddy_data:

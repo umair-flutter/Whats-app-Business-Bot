@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "inbox", "runtimeExecutable": "npx", "runtimeArgs": ["--prefix", "inbox", "next", "dev", "inbox", "-p", "3100"], "port": 3100 }
+  ]
+}

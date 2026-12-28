@@ -1,0 +1,8 @@
+# Automatic HTTPS (Let's Encrypt). Point both DNS records at this server first.
+{$API_DOMAIN} {
+	reverse_proxy bot:4000
+}
+
+{$INBOX_DOMAIN} {
+	reverse_proxy inbox:3000
+}
