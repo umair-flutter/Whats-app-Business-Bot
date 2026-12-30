@@ -11,6 +11,7 @@
     "test": "vitest run",
     "db:migrate": "tsx src/scripts/migrate.ts",
     "db:seed": "tsx src/scripts/seed.ts",
+    "db:seed-demos": "tsx src/scripts/seedDemos.ts",
     "create-client": "tsx src/scripts/createClient.ts"
   },
   "dependencies": {
