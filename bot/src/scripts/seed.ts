@@ -87,6 +87,6 @@ if (!existing.n) {
 }
 
 console.log(`✅ Demo business "Pizza Point" ready (client ${cid})
-   Inbox login: ${email} / ${password}
+   Inbox login: ${email}${password === 'pizza1234' ? ` / ${password}` : ' (password from SEED_OWNER_PASSWORD)'}
    Phone number ID: ${phoneId}${phoneId.startsWith('DEMO') ? ' (simulator only — set your real one in Settings)' : ''}`);
 await pool.end();
