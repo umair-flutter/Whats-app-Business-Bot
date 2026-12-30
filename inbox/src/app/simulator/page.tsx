@@ -53,8 +53,10 @@ function Simulator() {
     setErr('');
     try {
       const r = await api('/simulator/send', { body: { from: phone, name, ...payload } });
-      if (r.session_id && r.session_id !== sessionId) {
-        setSessionId(r.session_id);
+      if (r.session_id) {
+        // Reload rather than wait for the live stream: on a serverless host the stream
+        // may be held by another instance and miss the bot's replies.
+        if (r.session_id !== sessionId) setSessionId(r.session_id);
         await load(r.session_id);
       }
     } catch (e: any) {
