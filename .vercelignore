@@ -1,0 +1,9 @@
+# Only the bot and its schema are uploaded for the Vercel bot project (Root Directory: bot).
+# Local env files must never be uploaded: dotenv would load them in the function.
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules
+**/dist
+inbox
+docs
