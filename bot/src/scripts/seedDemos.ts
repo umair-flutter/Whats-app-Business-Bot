@@ -3,9 +3,17 @@
  * Each has its own inbox login, so the Simulator shows that business. Safe to re-run.
  *   npm run db:seed-demos
  * Prices are demo estimates, not real quotes. "Ask a question" is off (ai: false) until an AI key is set in .env.
+ * DEMO_PASSWORD (env) replaces the built-in passwords for all three logins; it is required in production,
+ * because the built-in ones are public in this repository.
  */
 import { hashPassword } from '../api/auth.js';
 import { exec, one, pool } from '../db.js';
+
+const demoPassword = process.env.DEMO_PASSWORD?.trim() || '';
+if (process.env.NODE_ENV === 'production' && demoPassword.length < 8) {
+  console.error('❌ Set DEMO_PASSWORD (8+ characters) before seeding demo shops in production.');
+  process.exit(1);
+}
 
 const ALL_DAY = JSON.stringify(
   Object.fromEntries(['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map((d) => [d, [['00:00', '23:59']]])),
@@ -172,7 +180,7 @@ for (const d of demos) {
   await exec(
     `insert into staff_users (client_id, email, name, password_hash, role) values ($1, $2, $3, $4, 'owner')
      on conflict (email) do update set password_hash = excluded.password_hash, client_id = excluded.client_id`,
-    [cid, d.email, d.owner, await hashPassword(d.password)],
+    [cid, d.email, d.owner, await hashPassword(demoPassword || d.password)],
   );
 
   const existing = await one(
@@ -199,7 +207,7 @@ for (const d of demos) {
     }
   }
 
-  console.log(`✅ ${d.name}: login ${d.email} / ${d.password} (Simulator only)`);
+  console.log(`✅ ${d.name}: login ${d.email}${demoPassword ? ' (password from DEMO_PASSWORD)' : ` / ${d.password}`} (Simulator only)`);
 }
 
 await pool.end();

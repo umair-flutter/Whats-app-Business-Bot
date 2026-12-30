@@ -6,7 +6,12 @@ import { hashPassword } from '../api/auth.js';
 import { exec, one, pool } from '../db.js';
 
 const email = process.env.SEED_OWNER_EMAIL ?? 'owner@pizzapoint.test';
-const password = process.env.SEED_OWNER_PASSWORD ?? 'pizza1234';
+const password = process.env.SEED_OWNER_PASSWORD?.trim() || 'pizza1234';
+if (process.env.NODE_ENV === 'production' && password === 'pizza1234') {
+  // The default is public in this repository, so a hosted demo must set its own.
+  console.error('❌ Set SEED_OWNER_PASSWORD (not the default) before seeding in production.');
+  process.exit(1);
+}
 const phoneId = process.env.SEED_PHONE_NUMBER_ID || 'DEMO_PIZZA_POINT';
 
 const faq = `ABOUT: Pizza Point is a family pizza restaurant in DHA Phase 6, Karachi (Bukhari Commercial, Lane 4). Founded 2019.
