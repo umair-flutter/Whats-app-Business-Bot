@@ -53,6 +53,7 @@ npm run db:seed-demos
 - Bot server: `https://whatsapp-business-bot-api.vercel.app` (Vercel, free). Database: Neon (free, Vercel ke zariye).
 - Dukaan mein jaane se pehle ek dafa demo khol lein, taake pehla jawab tez aaye.
 - Naya deploy: repo ke root folder se `vercel deploy --prod`. Build khud tables aur demo shops bana deta hai.
+- Inbox GitHub par `main` mein push karte hi khud deploy ho jata hai (Vercel project ka Root Directory `inbox` hai).
 - Cart reminder jaise scheduled kaam online demo mein nahi chalte. Demo ke liye zaroorat nahi.
 - Vercel ka free plan zaati kaam ke liye hai. Pehla paying client aaye to uska bot paid server par chalayein.
 
