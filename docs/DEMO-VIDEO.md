@@ -43,6 +43,19 @@ npm run db:seed-demos
 
 - Qeematein demo ke liye andaaze hain. Pilot client ki asal qeematein **Catalog** mein daalein.
 
+## 1c. Phone par online demo (laptop ke baghair)
+
+- Link: **https://whatsapp-business-bot-inbox.vercel.app** (phone ke browser mein kholein, phir **Simulator**).
+- Login wahi emails hain jo upar table mein hain, lekin **password woh hain jo aap ne Vercel mein rakhe**:
+  - Pizza Point: `SEED_OWNER_PASSWORD`
+  - Pharmacy, laundry, salon: `DEMO_PASSWORD`
+- Code mein likhe purane passwords (`pizza1234` waghera) online kaam nahi karte. Ye jaan boojh kar hai, kyunke repo public hai.
+- Bot server: `https://whatsapp-business-bot-api.vercel.app` (Vercel, free). Database: Neon (free, Vercel ke zariye).
+- Dukaan mein jaane se pehle ek dafa demo khol lein, taake pehla jawab tez aaye.
+- Naya deploy: repo ke root folder se `vercel deploy --prod`. Build khud tables aur demo shops bana deta hai.
+- Cart reminder jaise scheduled kaam online demo mein nahi chalte. Demo ke liye zaroorat nahi.
+- Vercel ka free plan zaati kaam ke liye hai. Pehla paying client aaye to uska bot paid server par chalayein.
+
 ## 2. Recording se pehle
 
 - **Simulator** page par number badlein, misal ke taur par `923331112222`, naam `Ali` rakhein aur **Reset customer** dabayein. Is se chat saaf hogi aur bot "Hi Ali" kahega.
